@@ -1,0 +1,23 @@
+liberar un puerto del servidor
+fuser -k 2100/tcp
+
+levantar el servidor de nuevo
+nohup java -cp /home/opc/servidor.jar com.mycompany.mavenproject1.servidor > salida.log 2>&1 &
+
+ver en tiempo real el log del servidor
+tail -f salida.log
+
+copiar al servidor online el servidor
+scp -i "C:\Users\kiwitox\Desktop\tfg\ssh-key-2026-03-17.key" "C:\Users\kiwitox\Desktop\servidor.jar" opc@143.47.60.81:/home/opc/
+
+
+
+
+
+
+
+
+
+
+contraseña web y de la base de datos sql
+ProyectoDAM2026.

@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_pantalla"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="80dp">
+
+        <!-- ── FILA: TÍTULO + BOTÓN AÑADIR ────── -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Mis empleados"
+                android:textSize="22sp"
+                android:textColor="@color/azul_oscuro"
+                android:textStyle="bold"/>
+
+            <Button
+                android:id="@+id/btnAnadirEmpleado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+ Añadir"
+                style="@style/GetToDay.Button.Primary"
+                android:paddingHorizontal="16dp"/>
+
+        </LinearLayout>
+
+        <!-- ── CARD: FORMULARIO AÑADIR ────────── -->
+        <!--
+            Oculto por defecto.
+            Se muestra al pulsar "+ Añadir".
+        -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardFormEmpleado"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/GetToDay.Card"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nuevo empleado"
+                    android:textSize="16sp"
+                    android:textColor="@color/azul_oscuro"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="El empleado no tendrá acceso a la app. Solo es un recurso para gestionar reservas."
+                    android:textSize="12sp"
+                    android:textColor="@color/texto_secundario"
+                    android:layout_marginBottom="16dp"/>
+
+                <!-- Nombre del empleado -->
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/layoutNombreEmpleado"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    style="@style/GetToDay.Input"
+                    android:hint="Nombre del empleado"
+                    android:layout_marginBottom="20dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etNombreEmpleado"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textPersonName"
+                        android:imeOptions="actionDone"
+                        android:maxLines="1"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Botones guardar y cancelar -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnCancelarEmpleado"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Cancelar"
+                        style="@style/GetToDay.Button.Secondary"
+                        android:layout_marginEnd="8dp"/>
+
+                    <Button
+                        android:id="@+id/btnGuardarEmpleado"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Guardar"
+                        style="@style/GetToDay.Button.Primary"
+                        android:layout_marginStart="8dp"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ── ESTADO VACÍO ───────────────────── -->
+        <TextView
+            android:id="@+id/tvSinEmpleados"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="No tienes empleados añadidos aún"
+            android:textSize="14sp"
+            android:textColor="@color/texto_secundario"
+            android:gravity="center"
+            android:paddingVertical="32dp"
+            android:visibility="gone"/>
+
+        <!-- ── LISTA DE EMPLEADOS ─────────────── -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerEmpleados"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false"/>
+
+    </LinearLayout>
+</ScrollView>

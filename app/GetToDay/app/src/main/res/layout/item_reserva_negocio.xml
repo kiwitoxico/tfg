@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    style="@style/GetToDay.Card"
+    android:layout_marginBottom="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Fila superior: nombre cliente + chip estado -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <!-- Nombre del cliente que hizo la reserva -->
+            <TextView
+                android:id="@+id/tvNombreCliente"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Nombre del cliente"
+                android:textSize="16sp"
+                android:textColor="@color/azul_oscuro"
+                android:textStyle="bold"/>
+
+            <!--
+                Chip de estado igual que en item_reserva_cliente.
+                Se colorea desde Java en el adaptador según
+                el valor del campo estado de la tabla CITAS:
+                · confirmada    → verde
+                · completada    → azul
+                · cancelada     → rojo
+                · no_presentado → gris
+            -->
+            <TextView
+                android:id="@+id/tvEstado"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Confirmada"
+                android:textSize="11sp"
+                android:textColor="@color/estado_confirmada"
+                android:paddingHorizontal="10dp"
+                android:paddingVertical="4dp"
+                android:background="@drawable/bg_chip_estado"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+
+        <!-- Línea divisora -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/borde_campo"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- Servicio -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Servicio"
+                android:textSize="13sp"
+                android:textColor="@color/texto_secundario"/>
+
+            <TextView
+                android:id="@+id/tvServicio"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="—"
+                android:textSize="13sp"
+                android:textColor="@color/texto_primario"/>
+
+        </LinearLayout>
+
+        <!-- Empleado asignado -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Empleado"
+                android:textSize="13sp"
+                android:textColor="@color/texto_secundario"/>
+
+            <TextView
+                android:id="@+id/tvEmpleado"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="—"
+                android:textSize="13sp"
+                android:textColor="@color/texto_primario"/>
+
+        </LinearLayout>
+
+        <!-- Fecha -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="6dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Fecha"
+                android:textSize="13sp"
+                android:textColor="@color/texto_secundario"/>
+
+            <TextView
+                android:id="@+id/tvFecha"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="—"
+                android:textSize="13sp"
+                android:textColor="@color/texto_primario"/>
+
+        </LinearLayout>
+
+        <!-- Hora -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Hora"
+                android:textSize="13sp"
+                android:textColor="@color/texto_secundario"/>
+
+            <TextView
+                android:id="@+id/tvHora"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="—"
+                android:textSize="13sp"
+                android:textColor="@color/texto_primario"/>
+
+        </LinearLayout>
+
+        <!-- Línea divisora antes de botones de acción -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/borde_campo"
+            android:layout_marginBottom="12dp"/>
+
+        <!--
+            Botones de acción para cambiar el estado de la cita.
+            Su visibilidad cambia según el estado actual:
+
+            estado = confirmada:
+              · Mostrar btnCompletar y btnNoPresento
+              · Ocultar btnCancelar si ya está confirmada
+                (decisión del negocio)
+
+            En Java del adaptador:
+              if (estado.equals("confirmada")) {
+                btnCompletar.setVisibility(View.VISIBLE);
+                btnNoPresento.setVisibility(View.VISIBLE);
+                btnCancelar.setVisibility(View.GONE);
+              }
+        -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <!-- Marcar como no presentado -->
+            <Button
+                android:id="@+id/btnNoPresento"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="No vino"
+                style="@style/GetToDay.Button.Secondary"
+                android:textColor="@color/estado_no_presentado"
+                android:strokeColor="@color/estado_no_presentado"
+                android:layout_marginEnd="4dp"
+                android:textSize="12sp"/>
+
+            <!-- Marcar como completada -->
+            <Button
+                android:id="@+id/btnCompletar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Completada"
+                style="@style/GetToDay.Button.Primary"
+                android:backgroundTint="@color/estado_completada"
+                android:layout_marginStart="4dp"
+                android:textSize="12sp"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
